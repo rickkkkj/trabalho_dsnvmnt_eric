@@ -1,0 +1,28 @@
+@model Biblioteca.Domain.Entities.Livro
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Titulo" class="form-label"></label>
+    <input asp-for="Titulo" class="form-control" />
+    <span asp-validation-for="Titulo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="AutorId" class="form-label"></label>
+    <select asp-for="AutorId" asp-items="ViewBag.AutorId" class="form-select">
+        <option value="">-- Selecione o autor --</option>
+    </select>
+    <span asp-validation-for="AutorId" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="AnoPublicacao" class="form-label"></label>
+        <input asp-for="AnoPublicacao" class="form-control" />
+        <span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="QuantidadeEstoque" class="form-label"></label>
+        <input asp-for="QuantidadeEstoque" class="form-control" min="0" />
+        <span asp-validation-for="QuantidadeEstoque" class="text-danger"></span>
+    </div>
+</div>

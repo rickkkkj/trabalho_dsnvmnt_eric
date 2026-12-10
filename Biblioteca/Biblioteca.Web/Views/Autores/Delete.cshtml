@@ -1,0 +1,21 @@
+@model Biblioteca.Domain.Entities.Autor
+@{
+    ViewData["Title"] = "Excluir autor";
+}
+
+<h1 class="h3 mb-3">Excluir autor</h1>
+<p>Tem certeza de que deseja excluir este autor?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nome)</dt>
+    <dd class="col-sm-9">@Model.Nome</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nacionalidade)</dt>
+    <dd class="col-sm-9">@Model.Nacionalidade</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DataNascimento)</dt>
+    <dd class="col-sm-9">@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
+</dl>
+
+<form asp-action="Delete" asp-controller="Autores" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-link">Cancelar</a>
+</form>

@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="text-center py-4">
+    <h1 class="display-5">Sistema de Biblioteca</h1>
+    <p class="lead">Cadastro de autores e livros — ASP.NET Core MVC + EF Core + PostgreSQL.</p>
+</div>
+
+<div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Autores</h5>
+                <p class="card-text">Cadastre, edite e exclua autores. Um autor pode ter vários livros.</p>
+                <a asp-controller="Autores" asp-action="Index" class="btn btn-primary">Ver autores</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Livros</h5>
+                <p class="card-text">Gerencie o acervo, vinculando cada livro a um autor.</p>
+                <a asp-controller="Livros" asp-action="Index" class="btn btn-primary">Ver livros</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">API REST</h5>
+                <p class="card-text">Endpoints JSON em <code>/api/livros</code> e <code>/api/autores</code>.</p>
+                <a href="~/swagger" class="btn btn-outline-secondary">Abrir Swagger</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+@model IEnumerable<Biblioteca.Domain.Entities.Livro>
+@{
+    ViewData["Title"] = "Livros";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Livros</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Novo livro</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nenhum livro cadastrado.</div>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Titulo)</th>
+                <th>@Html.DisplayNameFor(m => m.AutorId)</th>
+                <th class="text-end">@Html.DisplayNameFor(m => m.AnoPublicacao)</th>
+                <th class="text-end">@Html.DisplayNameFor(m => m.QuantidadeEstoque)</th>
+                <th class="text-end">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var livro in Model)
+            {
+                <tr>
+                    <td>@livro.Titulo</td>
+                    <td>@livro.Autor?.Nome</td>
+                    <td class="text-end">@livro.AnoPublicacao</td>
+                    <td class="text-end">@livro.QuantidadeEstoque</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@livro.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@livro.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

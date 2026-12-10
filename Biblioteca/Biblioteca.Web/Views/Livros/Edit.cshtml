@@ -1,0 +1,21 @@
+@model Biblioteca.Domain.Entities.Livro
+@{
+    ViewData["Title"] = "Editar livro";
+}
+
+<h1 class="h3 mb-3">Editar livro</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" asp-controller="Livros" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" asp-for="Id" />
+            <partial name="_Form" model="Model" view-data="ViewData" />
+            <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            <a asp-action="Index" class="btn btn-link">Voltar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

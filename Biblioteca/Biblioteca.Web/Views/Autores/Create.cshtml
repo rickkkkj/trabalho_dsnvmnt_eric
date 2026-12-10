@@ -1,0 +1,20 @@
+@model Biblioteca.Domain.Entities.Autor
+@{
+    ViewData["Title"] = "Novo autor";
+}
+
+<h1 class="h3 mb-3">Novo autor</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" asp-controller="Autores" method="post">
+            <partial name="_Form" model="Model" />
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-action="Index" class="btn btn-link">Voltar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

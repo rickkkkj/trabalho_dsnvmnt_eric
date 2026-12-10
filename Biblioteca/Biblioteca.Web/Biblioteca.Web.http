@@ -1,0 +1,63 @@
+@baseUrl = http://localhost:5055
+
+### ---------- AUTORES (entidade pai) ----------
+
+### Criar autor
+POST {{baseUrl}}/api/autores
+Content-Type: application/json
+
+{
+  "nome": "Machado de Assis",
+  "nacionalidade": "Brasileira",
+  "dataNascimento": "1839-06-21"
+}
+
+### Listar autores
+GET {{baseUrl}}/api/autores
+
+### ---------- LIVROS (entidade filha) ----------
+
+### Listar todos os livros
+GET {{baseUrl}}/api/livros
+
+### Buscar livro por ID (404 se não existir)
+GET {{baseUrl}}/api/livros/1
+
+### Criar livro -> 201 Created
+POST {{baseUrl}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro",
+  "anoPublicacao": 1899,
+  "quantidadeEstoque": 5,
+  "autorId": 1
+}
+
+### Atualizar livro -> 200 OK
+PUT {{baseUrl}}/api/livros/1
+Content-Type: application/json
+
+{
+  "titulo": "Dom Casmurro (Edição Revista)",
+  "anoPublicacao": 1900,
+  "quantidadeEstoque": 12,
+  "autorId": 1
+}
+
+### Regra de negócio violada (estoque negativo) -> 400 Bad Request
+POST {{baseUrl}}/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Memórias Póstumas de Brás Cubas",
+  "anoPublicacao": 1881,
+  "quantidadeEstoque": -2,
+  "autorId": 1
+}
+
+### Regra de negócio: excluir autor com livros -> 400 Bad Request
+DELETE {{baseUrl}}/api/autores/1
+
+### Excluir livro -> 204 No Content
+DELETE {{baseUrl}}/api/livros/1

@@ -1,0 +1,41 @@
+@model IEnumerable<Biblioteca.Domain.Entities.Autor>
+@{
+    ViewData["Title"] = "Autores";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Autores</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Novo autor</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nenhum autor cadastrado.</div>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Nome)</th>
+                <th>@Html.DisplayNameFor(m => m.Nacionalidade)</th>
+                <th>@Html.DisplayNameFor(m => m.DataNascimento)</th>
+                <th class="text-end">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var autor in Model)
+            {
+                <tr>
+                    <td>@autor.Nome</td>
+                    <td>@autor.Nacionalidade</td>
+                    <td>@autor.DataNascimento.ToString("dd/MM/yyyy")</td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@autor.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@autor.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
